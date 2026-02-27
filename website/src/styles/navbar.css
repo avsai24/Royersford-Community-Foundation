@@ -1,0 +1,200 @@
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-block: var(--space-2);
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    padding var(--dur-base) var(--ease-out);
+}
+
+.navbar--scrolled {
+  background-color: rgba(244, 246, 250, 0.88);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: 0 1px 0 var(--color-border), var(--shadow-xs);
+  padding-block: var(--space-1);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ── Logo Wordmark ────────────────────────────────────── */
+
+.navbar__wordmark {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.navbar__wordmark-main {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+  line-height: 1.1;
+  transition: font-size var(--dur-base) var(--ease-out);
+}
+
+.navbar__wordmark-sub {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+
+/* Shrink the wordmark once the frosted navbar kicks in */
+.navbar--scrolled .navbar__wordmark-main {
+  font-size: 1.15rem;
+}
+
+.navbar--scrolled .navbar__wordmark-sub {
+  font-size: 0.55rem;
+}
+
+/* ── Nav Links ────────────────────────────────────────── */
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  list-style: none;
+}
+
+.navbar__links a {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-navy-80);
+  position: relative;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.navbar__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.navbar__links a:hover {
+  color: var(--color-navy);
+}
+
+.navbar__links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ── CTA Button ───────────────────────────────────────── */
+
+.navbar__cta {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 0.5rem 1.25rem !important;
+  border: 1.5px solid var(--color-accent) !important;
+  border-radius: var(--radius-full) !important;
+  font-weight: 600 !important;
+  font-size: var(--text-sm) !important;
+  color: var(--color-accent) !important;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out) !important;
+}
+
+.navbar__cta::after {
+  display: none !important;
+}
+
+.navbar__cta:hover {
+  background-color: var(--color-accent) !important;
+  color: #fff !important;
+}
+
+/* ── Hamburger (mobile) ───────────────────────────────── */
+
+.navbar__hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-navy);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.navbar__hamburger:hover {
+  color: var(--color-accent);
+}
+
+/* ── Mobile Drawer ────────────────────────────────────── */
+
+.navbar__drawer {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--gutter);
+  background-color: rgba(244, 246, 250, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+  animation: fadeUp 0.3s var(--ease-out) both;
+}
+
+.navbar__drawer.is-open {
+  display: flex;
+}
+
+.navbar__drawer a {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--color-navy);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.navbar__drawer a:hover {
+  color: var(--color-accent);
+}
+
+.navbar__drawer .navbar__cta {
+  align-self: flex-start;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+}
