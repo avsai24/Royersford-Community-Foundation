@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import '../styles/footer.css'
 
@@ -5,17 +6,17 @@ const NAV_GROUPS = [
   {
     label: 'Foundation',
     links: [
-      { label: 'Our Mission',        href: '#pillars'  },
-      { label: 'Community Events',   href: '#events'   },
-      { label: 'Civic Improvements', href: '#civic'    },
-      { label: 'Public Art',         href: '/art'      },
+      { label: 'Our Mission', to: '/mission' },
+      { label: 'Community Events', to: '/events' },
+      { label: 'Civic Improvements', to: '/civic' },
+      { label: 'Public Art', href: '/art', external: true },
     ],
   },
   {
     label: 'Connect',
     links: [
-      { label: 'Get Involved',  href: '#contact'  },
-      { label: 'Art Center',    href: '/art',      external: true },
+      { label: 'Support the Foundation', to: '/donate' },
+      { label: 'Art Center', href: '/art', external: true },
       { label: 'Royersford Borough', href: 'https://www.royersfordborough.org', external: true },
     ],
   },
@@ -25,13 +26,16 @@ const year = new Date().getFullYear()
 
 export default function Footer() {
   return (
-    <footer className="footer" id="contact">
+    <footer className="footer" id="contact" data-navbar-dark>
       <div className="container">
 
         <div className="footer__top">
           {/* Brand */}
           <div className="footer__brand">
-            <img src="/logo.png" alt="Royersford Community Foundation" className="footer__logo" />
+            <Link to="/" className="footer__wordmark" aria-label="Royersford Community Foundation — Home">
+              <span className="footer__wordmark-main">Royersford</span>
+              <span className="footer__wordmark-sub">Community Foundation</span>
+            </Link>
             <p className="footer__tagline">
               "Strengthening the borough,<br />one pillar at a time."
             </p>
@@ -48,13 +52,19 @@ export default function Footer() {
               <ul className="footer__nav-list" role="list">
                 {group.links.map(link => (
                   <li key={link.label}>
-                    <a
-                      href={link.href}
-                      {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    >
-                      {link.label}
-                      {link.external && <ArrowUpRight size={11} strokeWidth={2} />}
-                    </a>
+                    {link.external
+                      ? (
+                        <a href={link.href} target="_blank" rel="noopener noreferrer">
+                          {link.label}
+                          <ArrowUpRight size={11} strokeWidth={2} />
+                        </a>
+                      )
+                      : (
+                        <Link to={link.to}>
+                          {link.label}
+                        </Link>
+                      )
+                    }
                   </li>
                 ))}
               </ul>

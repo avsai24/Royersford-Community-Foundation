@@ -10,7 +10,7 @@ export default function Hero() {
         <div className="hero__left">
 
           <span className="hero__overline">
-            Royersford · Pennsylvania · 501(c)(3)
+            Royersford · Pennsylvania · 501(c)(3) Public Charity
           </span>
 
           <h1 className="hero__headline">
@@ -20,14 +20,15 @@ export default function Hero() {
           </h1>
 
           <p className="hero__sub">
-            A nonprofit foundation dedicated to strengthening the borough through
-            community events, civic improvements, and publicly accessible art
-            for every resident of Royersford.
+            Rooted in Royersford and invested in its future. We advance civic
+            life through community programming, meaningful public investment,
+            and an enduring commitment to the arts — for the benefit of every
+            resident we serve.
           </p>
 
           <div className="hero__actions">
             <a href="#pillars" className="hero__btn-primary">
-              Discover Our Mission
+              Explore Our Work
               <ArrowRight size={16} strokeWidth={2} />
             </a>
             <a href="/art" className="hero__btn-secondary">
@@ -38,18 +39,13 @@ export default function Hero() {
 
           <div className="hero__meta">
             <div className="hero__meta-item">
-              <span className="hero__meta-label">Founded</span>
-              <span className="hero__meta-value">Royersford</span>
+              <span className="hero__meta-label">Our Purpose</span>
+              <span className="hero__meta-value">Civic Stewardship</span>
             </div>
             <div className="hero__meta-divider" aria-hidden="true" />
             <div className="hero__meta-item">
-              <span className="hero__meta-label">Pillars</span>
-              <span className="hero__meta-value">Three</span>
-            </div>
-            <div className="hero__meta-divider" aria-hidden="true" />
-            <div className="hero__meta-item">
-              <span className="hero__meta-label">Status</span>
-              <span className="hero__meta-value">Active</span>
+              <span className="hero__meta-label">Serving</span>
+              <span className="hero__meta-value">Royersford, PA</span>
             </div>
           </div>
         </div>

@@ -1,13 +1,24 @@
 import { useState, useEffect } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import '../styles/navbar.css'
 
+const NAVBAR_H = 64
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [isDark,   setIsDark]   = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 48)
+      const darkEls = document.querySelectorAll('[data-navbar-dark]')
+      setIsDark([...darkEls].some(el => {
+        const r = el.getBoundingClientRect()
+        return r.top <= NAVBAR_H && r.bottom > NAVBAR_H
+      }))
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -19,30 +30,38 @@ export default function Navbar() {
   }, [menuOpen])
 
   const links = [
-    { label: 'Our Mission', href: '#pillars' },
-    { label: 'Events',      href: '#events'  },
-    { label: 'Art Center',  href: '/art'     },
+    { label: 'Our Mission', to: '/mission' },
+    { label: 'Events', to: '/events' },
+    { label: 'Civic', to: '/civic' },
+    { label: 'Art Center', href: '/art', external: true },
   ]
+
+  const ctaClass = ({ isActive }) => isActive ? 'navbar__cta active' : 'navbar__cta'
 
   return (
     <header>
-      <nav className={`navbar${scrolled ? ' navbar--scrolled' : ''}`}>
+      <nav className={['navbar', scrolled && 'navbar--scrolled', isDark && 'navbar--dark'].filter(Boolean).join(' ')}>
         <div className="navbar__inner">
-          <a href="/" className="navbar__logo" aria-label="Royersford Community Foundation — Home">
+          <Link to="/" className="navbar__logo" aria-label="Royersford Community Foundation — Home">
             <span className="navbar__wordmark">
               <span className="navbar__wordmark-main">Royersford</span>
               <span className="navbar__wordmark-sub">Community Foundation</span>
             </span>
-          </a>
+          </Link>
 
           <ul className="navbar__links" role="list">
             {links.map(l => (
               <li key={l.label}>
-                <a href={l.href}>{l.label}</a>
+                {l.external
+                  ? <a href={l.href}>{l.label}</a>
+                  : <NavLink to={l.to}>{l.label}</NavLink>
+                }
               </li>
             ))}
             <li>
-              <a href="#contact" className="navbar__cta">Get Involved</a>
+              <NavLink to="/donate" className={ctaClass}>
+                Support the Foundation
+              </NavLink>
             </li>
           </ul>
 
@@ -60,13 +79,16 @@ export default function Navbar() {
         <ul className={`navbar__drawer${menuOpen ? ' is-open' : ''}`} role="list">
           {links.map(l => (
             <li key={l.label}>
-              <a href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
+              {l.external
+                ? <a href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
+                : <NavLink to={l.to} onClick={() => setMenuOpen(false)}>{l.label}</NavLink>
+              }
             </li>
           ))}
           <li>
-            <a href="#contact" className="navbar__cta" onClick={() => setMenuOpen(false)}>
-              Get Involved
-            </a>
+            <NavLink to="/donate" className={ctaClass} onClick={() => setMenuOpen(false)}>
+              Support the Foundation
+            </NavLink>
           </li>
         </ul>
       </nav>

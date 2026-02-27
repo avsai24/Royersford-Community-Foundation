@@ -86,7 +86,7 @@
   letter-spacing: 0.01em;
   color: var(--color-navy-80);
   position: relative;
-  transition: color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 .navbar__links a::after {
@@ -111,6 +111,17 @@
   transform-origin: left;
 }
 
+/* ── Active page indicator ────────────────────────────── */
+
+.navbar__links a.active {
+  color: var(--color-navy);
+}
+
+.navbar__links a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 /* ── CTA Button ───────────────────────────────────────── */
 
 .navbar__cta {
@@ -131,9 +142,57 @@
   display: none !important;
 }
 
-.navbar__cta:hover {
+.navbar__cta:hover,
+.navbar__cta.active {
   background-color: var(--color-accent) !important;
   color: #fff !important;
+}
+
+/* ── Dark-section override ────────────────────────────── */
+/* Triggered when the navbar sits over .pillars or .footer  */
+
+.navbar--dark.navbar--scrolled {
+  background-color: rgba(6, 14, 38, 0.88);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 24px rgba(0, 0, 0, 0.28);
+}
+
+.navbar--dark .navbar__wordmark-main {
+  color: #ffffff;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.navbar--dark .navbar__wordmark-sub {
+  color: rgba(255, 255, 255, 0.48);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.navbar--dark .navbar__links a {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.navbar--dark .navbar__links a:hover,
+.navbar--dark .navbar__links a.active {
+  color: #ffffff;
+}
+
+.navbar--dark .navbar__links a::after {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.navbar--dark .navbar__cta {
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.navbar--dark .navbar__cta:hover,
+.navbar--dark .navbar__cta.active {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #ffffff !important;
+}
+
+.navbar--dark .navbar__hamburger {
+  color: rgba(255, 255, 255, 0.82);
 }
 
 /* ── Hamburger (mobile) ───────────────────────────────── */
@@ -179,7 +238,8 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.navbar__drawer a:hover {
+.navbar__drawer a:hover,
+.navbar__drawer a.active {
   color: var(--color-accent);
 }
 
@@ -189,7 +249,13 @@
 
 /* ── Responsive ───────────────────────────────────────── */
 
-@media (max-width: 768px) {
+/*
+ * Hamburger kicks in at 1024px and below.
+ * This covers all iPad sizes (portrait + landscape) and all phones.
+ * With 4 nav links + "Support the Foundation" CTA, the desktop
+ * nav needs ~1025px+ to comfortably fit without overflow.
+ */
+@media (max-width: 1024px) {
   .navbar__links {
     display: none;
   }
