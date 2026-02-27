@@ -245,6 +245,15 @@
 
 .navbar__drawer .navbar__cta {
   align-self: flex-start;
+  border-color: var(--color-accent) !important;
+  color: var(--color-accent) !important;
+  background-color: transparent !important;
+}
+
+.navbar__drawer .navbar__cta.active,
+.navbar__drawer .navbar__cta:hover {
+  background-color: var(--color-accent) !important;
+  color: #fff !important;
 }
 
 /* ── Responsive ───────────────────────────────────────── */

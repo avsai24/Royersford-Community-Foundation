@@ -7,7 +7,7 @@ const NAVBAR_H = 64
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [isDark,   setIsDark]   = useState(false)
+  const [isDark, setIsDark] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -27,6 +27,27 @@ export default function Navbar() {
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
+  }, [menuOpen])
+
+  // Close menu when clicking outside
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const handleClickOutside = (e) => {
+      // If the click is not inside the closest nav element, close menu
+      if (!e.target.closest('.navbar')) {
+        setMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    // Touch event for mobile/iPad
+    document.addEventListener('touchstart', handleClickOutside)
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('touchstart', handleClickOutside)
+    }
   }, [menuOpen])
 
   const links = [

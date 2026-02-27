@@ -21,7 +21,7 @@ export default function ArtRedirect() {
         background: '#F4F6FA',
       }}
     >
-      <img src="/logo.png" alt="Royersford Community Foundation" style={{ height: '56px' }} />
+      <img src="/images/logo.png" alt="Royersford Community Foundation" style={{ height: '56px' }} />
       <p style={{ fontSize: '1rem', fontWeight: 400, color: 'rgba(12,31,68,0.5)' }}>
         Redirecting to Royersford Community Art Center&hellip;
       </p>

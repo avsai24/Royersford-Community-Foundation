@@ -68,7 +68,7 @@ function FeaturedArtCard() {
           </div>
         ) : (
           <img
-            src="/rcac-logo-color.png"
+            src="/images/rcac-logo-color.png"
             alt="Royersford Community Art Center"
             className="pillar-card__raca-logo"
             onError={() => setImgError(true)}

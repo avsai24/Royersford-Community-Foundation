@@ -54,7 +54,7 @@ export default function Hero() {
         <div className="hero__right" aria-hidden="true">
           <div className="hero__ring">
             <img
-              src="/logo.png"
+              src="/images/logo.png"
               alt=""
               className="hero__ring-logo"
             />
